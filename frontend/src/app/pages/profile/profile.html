@@ -1,0 +1,39 @@
+<h1>Hello, Its Me Skill Up Advisor</h1>
+
+  <h3>Fill the below details to get personalized skill recommendations</h3>
+
+<form class="form-container">
+
+  <mat-form-field appearance="fill" class="m-full-width">
+    <mat-label>Current skills</mat-label>
+    <input matInput placeholder="Enter your current skills">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="m-full-width">
+    <mat-label>Interests</mat-label>
+    <textarea matInput placeholder="Enter your interests"></textarea>
+  </mat-form-field>
+
+  <mat-form-field  class="m-full-width">
+  <mat-label>Career goal</mat-label>
+  <mat-select>
+    @for (careerGoal of careerGoals; track careerGoal.value) {
+      <mat-option [value]="careerGoal.value">{{ careerGoal.viewValue }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<mat-form-field  class="m-full-width">
+  <mat-label>Experience level</mat-label>
+  <mat-select>
+    @for (experience of experiences; track experience) {
+      <mat-option [value]="experience.value">{{experience.viewValue}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+  <mat-form-field appearance="fill" class="m-full-width">
+    <mat-label>Learning hours per week</mat-label>
+    <input matInput type="number" placeholder="Enter your learning hours" min="1" max="40">
+  </mat-form-field>
+</form>
