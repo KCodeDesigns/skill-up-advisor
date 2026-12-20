@@ -1,59 +1,141 @@
-# Frontend
+# Skill-Up Advisor – Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+The frontend application for **Skill-Up Advisor**, an AI-powered career development assistant that generates personalized technical learning roadmaps based on users' existing skills, interests, experience level, and career goals.
 
-## Development server
+Built using Angular 21 and TypeScript.
 
-To start a local development server, run:
+##  Features
 
-```bash
-ng serve
+- User profile form to capture existing technical skills and interests.
+- Career goal selection.
+- Experience level selection.
+- Weekly study hours input.
+- Integration with the backend REST API.
+- Displays AI-generated career gap analysis.
+- Displays personalized skill recommendations with priority levels.
+- Displays a structured four-week learning roadmap.
+- Presents practical exercises and final project recommendations.
+
+##  Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Angular 21 | Frontend framework |
+| TypeScript | Application logic and type safety |
+| Angular Material | UI components |
+| Angular CDK | UI utilities |
+| HTML / SCSS | Structure and styling |
+| RxJS | Asynchronous API communication |
+
+##  Project Structure
+
+```text
+frontend/
+│
+├── public/
+│
+├── src/
+│   └── app/
+│       ├── components/
+│       │   └── profile/
+│       ├── models/
+│       │   ├── user-profile.model.ts
+│       │   └── roadmap.model.ts
+│       ├── services/
+│       │   └── ai.service.ts
+│       ├── app.config.ts
+│       ├── app.routes.ts
+│       └── app.component.ts
+│
+├── angular.json
+├── package.json
+└── README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+## ⚙️ Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js
+- npm
+- Angular CLI (optional, if using the npm scripts)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 1. Clone the repository
 
 ```bash
-ng build
+git clone https://github.com/KCodeDesigns/skill-up-advisor.git
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 2. Navigate to the frontend directory
 
 ```bash
-ng test
+cd skill-up-advisor/frontend
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### 3. Install dependencies
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 4. Start the development server
 
-## Additional Resources
+```bash
+npm start
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The Angular application will be available at:
+
+http://localhost:4200
+
+## 🔗 Backend Integration
+
+The frontend communicates with the Node.js backend through REST APIs.
+
+The backend is expected to run at:
+
+http://localhost:3000
+
+The AI roadmap generation endpoint is:
+
+```http
+POST /api/ai/roadmap
+```
+
+The frontend sends the user's profile as JSON and receives a structured AI-generated roadmap.
+
+##  Application Flow
+
+1. User enters their technical profile.
+2. Angular validates the profile.
+3. The profile is sent to the backend using the AI service.
+4. The backend communicates with the Groq LLM API.
+5. The generated roadmap is returned to Angular.
+6. The frontend displays the recommendations and weekly learning plan.
+
+##  Production Build
+
+To generate a production build:
+
+```bash
+npm run build
+```
+
+##  Testing
+
+Run the configured test command:
+
+```bash
+npm test
+```
+
+##  Future Enhancements
+
+- Improved roadmap visualization.
+- Learning progress tracking.
+- Estimated learning hours for each skill.
+- Responsive dashboard enhancements.
+- Technology trend-based recommendations.
+
+---
