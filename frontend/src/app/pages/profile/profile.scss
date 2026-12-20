@@ -2,8 +2,32 @@
   min-width: 150px;
   max-width: 500px;
   width: 100%;
+  margin: 10px;
 }
 
 .m-full-width{
   width: 100%;
+}
+
+.sub-header{
+  margin: 10px;
+  font-size: 18px;
+}
+
+.mat-toolbar {
+  color: #006a6a;
+  background-color: #006a6a2b
+}
+
+button[mat-button] {
+  margin: 10px;
+}
+
+small {
+  display: block;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  font-size: 9px;
+  font-style: italic;
+  color: #666;
 }

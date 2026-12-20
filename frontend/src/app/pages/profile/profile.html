@@ -1,39 +1,51 @@
-<h1>Hello, Its Me Skill Up Advisor</h1>
+<!-- <h1>Skill Up Advisor</h1> -->
+<mat-toolbar>
+  <span>Skill Up Advisor</span>
+</mat-toolbar>
 
-  <h3>Fill the below details to get personalized skill recommendations</h3>
-
+<h2 class="sub-header">Fill the below details to get personalized skill recommendations</h2>
 <form class="form-container">
 
   <mat-form-field appearance="fill" class="m-full-width">
     <mat-label>Current skills</mat-label>
-    <input matInput placeholder="Enter your current skills">
+    <textarea name="skills" [(ngModel)]="skillsInput" rows="4"
+    matInput placeholder="Example: JavaScript, HTML, CSS"></textarea>
   </mat-form-field>
+  <small>*Enter multiple skills separated by commas</small>
 
   <mat-form-field appearance="fill" class="m-full-width">
     <mat-label>Interests</mat-label>
-    <textarea matInput placeholder="Enter your interests"></textarea>
+    <textarea name="interests" [(ngModel)]="interestsInput" rows="4"
+    matInput placeholder="*Example: Artificial Intelligence, Backend Development, System Design"></textarea>
+  </mat-form-field>
+  <small>*Enter multiple interests separated by commas</small>
+
+  <mat-form-field class="m-full-width">
+    <mat-label>Career goal</mat-label>
+    <mat-select name="careerGoal" [(ngModel)]="userProfile.careerGoal">
+      @for (careerGoal of careerGoals; track careerGoal.value) {
+      <mat-option [value]="careerGoal.value">{{ careerGoal.viewValue }}</mat-option>
+      }
+    </mat-select>
   </mat-form-field>
 
-  <mat-form-field  class="m-full-width">
-  <mat-label>Career goal</mat-label>
-  <mat-select>
-    @for (careerGoal of careerGoals; track careerGoal.value) {
-      <mat-option [value]="careerGoal.value">{{ careerGoal.viewValue }}</mat-option>
-    }
-  </mat-select>
-</mat-form-field>
-
-<mat-form-field  class="m-full-width">
-  <mat-label>Experience level</mat-label>
-  <mat-select>
-    @for (experience of experiences; track experience) {
+  <mat-form-field class="m-full-width">
+    <mat-label>Experience level</mat-label>
+    <mat-select name="experienceLevel" [(ngModel)]="userProfile.experienceLevel">
+      @for (experience of experiences; track experience) {
       <mat-option [value]="experience.value">{{experience.viewValue}}</mat-option>
-    }
-  </mat-select>
-</mat-form-field>
+      }
+    </mat-select>
+  </mat-form-field>
 
   <mat-form-field appearance="fill" class="m-full-width">
     <mat-label>Learning hours per week</mat-label>
-    <input matInput type="number" placeholder="Enter your learning hours" min="1" max="40">
+    <input name="weeklyStudyHours" [(ngModel)]="userProfile.weeklyStudyHours" matInput type="number" placeholder="Enter your learning hours" min="1" max="40">
   </mat-form-field>
+
+  <button type="button" matButton="filled" (click)="submitProfile()" style="margin-right: 10px;">Plan my SkillUp</button>
+  <button type="button" matButton="outlined" (click)="reset()">Clear</button>
 </form>
+<div>
+  <p> The response is : {{ roadmap | json }}</p>
+</div>

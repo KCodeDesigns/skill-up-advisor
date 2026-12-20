@@ -1,0 +1,32 @@
+<div class="container">
+ <h1>Skill-Up Advisor</h1>
+
+  <p>Ask AI to help you learn something new.</p>
+
+  <textarea
+  [(ngModel)]="prompt"
+  placeholder="Type your question here..."
+  rows="5"
+></textarea>
+
+<button (click)="sendPrompt()">
+    {{ isLoading() ? 'Sending...' : 'Ask AI' }}
+</button>
+
+  <div *ngIf="isLoading()">
+    <p>AI is thinking...</p>
+  </div>
+
+  <div *ngIf="error()">
+    <p>{{ error() }}</p>
+  </div>
+
+    <div *ngIf="answer()">
+
+    <h2>AI Response</h2>
+
+    <p class="answer">{{ answer() }}</p>
+
+  </div>
+  
+ </div>
