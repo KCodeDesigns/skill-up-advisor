@@ -5,7 +5,7 @@ import { buildRoadmapPrompt } from "./prompt-builder.js";
 dotenv.config();
 
 
-function getGroqClient(){
+function getGroqClient() {
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
         throw new Error("GROQ_API_KEY is not set");
@@ -24,12 +24,10 @@ export async function generateRoadmap(userProfile) {
 
     const prompt = buildRoadmapPrompt(userProfile);
 
-    console.log("Generated Prompt:", prompt);
-
     const response = await groqClient.chat.completions.create({
 
         model: "openai/gpt-oss-120b",
-        messages:[
+        messages: [
             {
                 role: "system",
                 content: "You are an expert technical career advisor."
@@ -39,24 +37,30 @@ export async function generateRoadmap(userProfile) {
                 content: prompt
             }
         ],
-         temperature: 0.7
+        temperature: 0.7
 
 
     })
 
-    return response.choices[0].message.content;
+    const content = response.choices[0].message.content;
 
+    try {
+        const roadmap = JSON.parse(content);
+        return roadmap;
+    } catch (error) {
+        throw new Error("AI returned an invalid roadmap format.");
+    }
 
 
 }
 
-export async function generateAnswer(profile){
+export async function generateAnswer(profile) {
 
     const groq = getGroqClient();
 
     const response = await groq.chat.completions.create({
         model: "openai/gpt-oss-120b",
-        messages:[
+        messages: [
             {
                 role: "system",
                 content: "You are a helpful AI career advisor."
@@ -69,5 +73,5 @@ export async function generateAnswer(profile){
 
     })
 
-    return response .choices[0].message.content;
+    return response.choices[0].message.content;
 };

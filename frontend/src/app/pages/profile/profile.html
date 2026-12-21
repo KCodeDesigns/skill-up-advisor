@@ -4,48 +4,181 @@
 </mat-toolbar>
 
 <h2 class="sub-header">Fill the below details to get personalized skill recommendations</h2>
-<form class="form-container">
 
-  <mat-form-field appearance="fill" class="m-full-width">
-    <mat-label>Current skills</mat-label>
-    <textarea name="skills" [(ngModel)]="skillsInput" rows="4"
-    matInput placeholder="Example: JavaScript, HTML, CSS"></textarea>
-  </mat-form-field>
-  <small>*Enter multiple skills separated by commas</small>
+<div class="container">
+  <div class="form-wrapper">
+  <form class="form-container">
 
-  <mat-form-field appearance="fill" class="m-full-width">
-    <mat-label>Interests</mat-label>
-    <textarea name="interests" [(ngModel)]="interestsInput" rows="4"
-    matInput placeholder="*Example: Artificial Intelligence, Backend Development, System Design"></textarea>
-  </mat-form-field>
-  <small>*Enter multiple interests separated by commas</small>
+    <mat-form-field appearance="fill" class="m-full-width">
+      <mat-label>Current skills</mat-label>
+      <textarea name="skills" [(ngModel)]="skillsInput" rows="1" matInput
+        placeholder="Example: JavaScript, HTML, CSS"></textarea>
+    </mat-form-field>
+    <small>*Enter multiple skills separated by commas</small>
 
-  <mat-form-field class="m-full-width">
-    <mat-label>Career goal</mat-label>
-    <mat-select name="careerGoal" [(ngModel)]="userProfile.careerGoal">
-      @for (careerGoal of careerGoals; track careerGoal.value) {
-      <mat-option [value]="careerGoal.value">{{ careerGoal.viewValue }}</mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
+    <mat-form-field appearance="fill" class="m-full-width">
+      <mat-label>Interests</mat-label>
+      <textarea name="interests" [(ngModel)]="interestsInput" rows="1" matInput
+        placeholder="*Example: Artificial Intelligence, Backend Development, System Design"></textarea>
+    </mat-form-field>
+    <small>*Enter multiple interests separated by commas</small>
 
-  <mat-form-field class="m-full-width">
-    <mat-label>Experience level</mat-label>
-    <mat-select name="experienceLevel" [(ngModel)]="userProfile.experienceLevel">
-      @for (experience of experiences; track experience) {
-      <mat-option [value]="experience.value">{{experience.viewValue}}</mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
+    <mat-form-field class="m-full-width">
+      <mat-label>Career goal</mat-label>
+      <mat-select name="careerGoal" [(ngModel)]="userProfile.careerGoal">
+        @for (careerGoal of careerGoals; track careerGoal.value) {
+        <mat-option [value]="careerGoal.value">{{ careerGoal.viewValue }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-  <mat-form-field appearance="fill" class="m-full-width">
-    <mat-label>Learning hours per week</mat-label>
-    <input name="weeklyStudyHours" [(ngModel)]="userProfile.weeklyStudyHours" matInput type="number" placeholder="Enter your learning hours" min="1" max="40">
-  </mat-form-field>
+    <mat-form-field class="m-full-width">
+      <mat-label>Experience level</mat-label>
+      <mat-select name="experienceLevel" [(ngModel)]="userProfile.experienceLevel">
+        @for (experience of experiences; track experience) {
+        <mat-option [value]="experience.value">{{experience.viewValue}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-  <button type="button" matButton="filled" (click)="submitProfile()" style="margin-right: 10px;">Plan my SkillUp</button>
-  <button type="button" matButton="outlined" (click)="reset()">Clear</button>
-</form>
-<div>
-  <p> The response is : {{ roadmap | json }}</p>
+    <mat-form-field appearance="fill" class="m-full-width">
+      <mat-label>Learning hours per week</mat-label>
+      <input name="weeklyStudyHours" [(ngModel)]="userProfile.weeklyStudyHours" matInput type="number"
+        placeholder="Enter your learning hours" min="1" max="40">
+    </mat-form-field>
+    <div *ngIf="error()" class="err-container">
+      <p>{{ error() }}</p>
+    </div>
+    <button type="button" matButton="filled" (click)="submitProfile()" style="margin-right: 10px;">Plan my
+      SkillUp</button>
+    <button type="button" matButton="outlined" (click)="reset()">Clear</button>
+  </form>
+  </div>
+
+  <div class="roadmap-wrapper">
+    <div class="roadmap-section">
+
+      <div *ngIf="loading()" class="loading">
+        Generating your personalized roadmap...
+      </div>
+
+      <div *ngIf="roadmap as result">
+
+        <h2>Your Personalized Roadmap</h2>
+
+        Career Gap Analysis
+
+        <div class="roadmap-card">
+
+          <h3>Career Gap Analysis</h3>
+
+          <p>{{ result.careerGapAnalysis }}</p>
+
+        </div>
+
+
+
+        <div class="roadmap-card">
+
+          <h3>Recommended Skills</h3>
+
+          <div *ngFor="let skill of result.recommendedSkills" class="skill-item">
+
+            <div class="skill-header">
+
+              <strong>{{ skill.name }}</strong>
+
+              <h3 class="priority" [ngClass]="skill.priority.toLowerCase()">
+
+                {{ skill.priority }}
+
+              </h3>
+
+            </div>
+
+            <p>{{ skill.reason }}</p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="roadmap-card">
+
+          <h3>Four-Week Learning Plan</h3>
+
+          <div *ngFor="let week of result.weeklyRoadmap" class="week-card">
+
+            <h4>Week {{ week.week }}</h4>
+
+            <h5>{{ week.objective }}</h5>
+
+            <strong>Topics to learn</strong>
+
+            <ul>
+              <li *ngFor="let topic of week.topics">
+                {{ topic }}
+              </li>
+            </ul>
+
+            <strong>Practical exercises</strong>
+
+            <ul>
+              <li *ngFor="let exercise of week.exercises">
+                {{ exercise }}
+              </li>
+            </ul>
+
+            <strong>Expected outcome</strong>
+
+            <p>{{ week.expectedOutcome }}</p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="roadmap-card">
+
+          <h3>Final Project</h3>
+
+          <h4>{{ result.finalProject.name }}</h4>
+
+          <p>{{ result.finalProject.description }}</p>
+
+          <div class="technology-list">
+
+             <span
+            *ngFor="let tech of result.finalProject.technologies">
+
+            {{ tech }}
+
+          </span> 
+
+          </div>
+
+        </div>
+
+
+
+
+        <div class="roadmap-card">
+
+          <h3>What Next?</h3>
+
+          <ul>
+            <li *ngFor="let step of result.nextSteps">
+              {{ step }}
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 </div>

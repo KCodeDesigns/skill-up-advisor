@@ -8,7 +8,6 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-console.log("Server is starting...");
 app.use("/api/ai", aiRoutes);
 
 app.get("/api/health", (req, res) =>{

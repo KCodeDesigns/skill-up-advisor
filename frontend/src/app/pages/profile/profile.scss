@@ -31,3 +31,146 @@ small {
   font-style: italic;
   color: #666;
 }
+
+.err-container {
+  margin: 10px;
+  padding: 10px;
+  background-color: #ffe5e5;
+  border: 1px solid #ff0000;
+  border-radius: 4px;
+}
+
+.container {
+  display: flex;
+width: 100%;
+  padding: 20px;
+}
+
+.form-wrapper {
+  width: 50%;
+  margin-bottom: 20px;
+  margin-right: 20px;
+}
+
+.roadmap-wrapper {
+  width: 50%;
+  // margin-top: 20px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+}
+
+.profile-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  top: 20px;
+}
+
+.roadmap-section {
+  min-width: 0;
+}
+
+.roadmap-card {
+  background: #ffffff;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.roadmap-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.skill-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.priority {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.priority.high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.week-card {
+  padding: 18px;
+  margin-top: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.week-card h4 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.week-card li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.technology-list span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.loading {
+  padding: 20px;
+  text-align: center;
+}
+
+.error {
+  color: #dc2626;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-section {
+    position: static;
+  }
+}

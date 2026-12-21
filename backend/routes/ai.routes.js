@@ -22,8 +22,6 @@ router.post("/ask", async(req, res) =>{
 
     } catch (error) {
 
-        console.error("AI request failed:", error);
-
         res.status(500).json({
             success: false,
             error: "Unable to generate AI response"
@@ -70,7 +68,6 @@ router.post("/roadmap", async(req, res) => {
 
     }catch(err){
 
-        console.error("Error generating roadmap:", err);
 
         res.status(500).json({
             success: false,
